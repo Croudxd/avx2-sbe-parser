@@ -2,7 +2,6 @@
 
 > [!NOTE]
 >  For UK/Europe.
-
 ### Packet Structure Optiq SBE
 
 | Offset (Bytes) | Field Name | Data Type | Size | Notes |
@@ -18,13 +17,9 @@
 | 46 - 49 | symbolIndex | uint32_t | 4 bytes | Internal instrument identifier. |
 | 50 - 57 | price | int64_t | 8 bytes | The actual price value (requires applying implied decimal). |
 | 58 - 65 | quantity | uint64_t | 8 bytes | The size/volume associated with the price update. |
-
 ---
 
 > [!TIP]
 > **Data Handling:**
 > * **Timestamps:** These `uint64_t` values are likely in nanoseconds since the Unix epoch.
 > * **Price Scaling:** Since the `price` is an `int64_t`, don't forget to divide by your schema's constant (usually 10^8 or 10^9) to get the actual decimal value.
-
-
-### Packet Structure Optiq SBE
