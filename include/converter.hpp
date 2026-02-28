@@ -3,6 +3,8 @@
 #include <iostream>
 #include "immintrin.h"
 
+static constexpr int OPTIQ_PRICE_OFFSET = 50;
+
 enum Market
 {
     LSE,
@@ -26,17 +28,13 @@ class Converter
             {
                 return normalize_optiq(net_buf);
             }
-            if (flag == Market::LSE)
-            {
-                // return normalize_lse(net_buf);
-            }
             Market_data mk;
             return mk;
         }
 
         Market_data normalize_optiq (const int8_t* net_buf)
         {
-            const int8_t* window = net_buf + 50;
+            const int8_t* window = net_buf + OPTIQ_PRICE_OFFSET;
             __m256i avx_register = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(window));
             __m256i mask = _mm256_setr_epi8
             (
@@ -52,10 +50,4 @@ class Converter
             _mm_storeu_si128(reinterpret_cast<__m128i*>(&tick), _mm256_castsi256_si128(shuffled));
             return tick;
         }
-
-        // Market_data normalize_lse ()
-        // {
-        //
-        // }
-
 };
